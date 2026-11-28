@@ -38,7 +38,7 @@ h2{font-size:clamp(2.4rem,5.2vw,4rem)}
 .demo{border:2px dashed #d39a2a;border-radius:14px;padding:16px 18px;background:rgba(232,169,43,.08);margin-top:18px;font-size:.92rem}
 .demo b{display:block}
 /* Fotos */
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
 @media (max-width:760px){.tiles{gap:8px}.tile{aspect-ratio:3/4;padding:12px}.tile svg{width:30px;height:30px}.tile b{font-size:1.05rem;line-height:1.1}.tile span{display:none}}
 .tile{aspect-ratio:4/5;border-radius:var(--radius);background:var(--ink) radial-gradient(circle at 30% 20%,rgba(232,169,43,.35),transparent 55%);display:flex;flex-direction:column;justify-content:flex-end;padding:22px;color:#f6ead2}
 .tile svg{width:56px;height:56px;color:var(--accent);margin-bottom:auto}
@@ -55,6 +55,32 @@ h2{font-size:clamp(2.4rem,5.2vw,4rem)}
 .cita .open-now{color:#fff}
 .where{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(24px,5vw,60px);align-items:center}
 @media (max-width:900px){.where{grid-template-columns:1fr}}
+.eyebrow{color:#8a5a08}
+.cita .eyebrow{color:var(--accent)}
+.band{background:var(--accent);color:var(--ink);padding:clamp(40px,6vw,70px) 0}
+.band .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:20px 40px;align-items:center}
+@media (max-width:860px){.band .wrap{grid-template-columns:1fr}}
+.band .big2{font-family:var(--font-display);font-size:clamp(3rem,8vw,5.6rem);line-height:.9}
+.band p{margin:0;font-size:1.15rem;max-width:44ch}
+.band .btn{background:var(--ink);color:#fff}
+.visit{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px;counter-reset:v}
+@media (max-width:900px){.visit{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.visit{grid-template-columns:1fr}}
+.visit div{counter-increment:v;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.visit div::before{content:counter(v);font-family:var(--font-display);font-size:2.6rem;color:#b57b0d;display:block;line-height:1;margin-bottom:8px}
+.visit h3{font-size:1.45rem;margin-bottom:4px}
+.visit p{margin:0;color:var(--muted)}
+.tips{display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px;margin-top:26px}
+@media (max-width:760px){.tips{grid-template-columns:1fr}}
+.tips div{padding:20px 0;border-bottom:1px solid var(--line)}
+.tips b{font-family:var(--font-display);font-weight:400;font-size:1.4rem;display:block;margin-bottom:4px}
+.tips span{color:var(--muted)}
+.rate{display:flex;align-items:center;gap:22px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px 30px;margin-top:40px}
+.rate b{font-family:var(--font-display);font-size:4rem;line-height:1}
+.rate .st{color:#8a5c00;font-size:1.4rem;letter-spacing:3px}
+.tr .ic{background:var(--ink);color:var(--accent)}
+.faq summary::after{color:#b57b0d}
+@media (max-width:760px){.tile{aspect-ratio:3/4;padding:12px}.tile svg{width:30px;height:30px}.tile b{font-size:1.05rem;line-height:1.1}.tile span{display:none}}
 </style>
 </head>
 <body>
@@ -75,7 +101,7 @@ h2{font-size:clamp(2.4rem,5.2vw,4rem)}
 <section class="hero">
   <div class="wrap">
     <div>
-      <span class="eyebrow" style="color:#b57b0d">Comandant Benítez, 20 · Les Corts</span>
+      <span class="eyebrow">Comandant Benítez, 20 · Les Corts</span>
       <h1>La perruqueria <i>de confiança</i> del barri</h1>
       <p class="lead">Tall, color i pentinat amb el tracte de sempre. De dilluns a dissabte, a tocar de casa.</p>
       <div class="btns" style="margin-top:28px">
@@ -84,7 +110,7 @@ h2{font-size:clamp(2.4rem,5.2vw,4rem)}
       </div>
     </div>
     <div class="frame">
-      <img src="img/facana.jpg" alt="Entrada d'Agustí Perruquers il·luminada al vespre" width="1600" height="1200" fetchpriority="high">
+      <img src="img/facana.jpg" alt="Entrada d'Agustí Perruquers il·luminada al vespre" fetchpriority="high" width="1600" height="1200">
       <span class="lbl">★ 4,8 Google</span>
     </div>
   </div>
@@ -92,7 +118,7 @@ h2{font-size:clamp(2.4rem,5.2vw,4rem)}
 
 <section id="serveis" style="padding-top:0">
   <div class="wrap">
-    <span class="eyebrow" style="color:#b57b0d">Què fem</span>
+    <span class="eyebrow">Què fem</span>
     <h2>Serveis</h2>
     <div class="svc">
       <div class="s reveal"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="32" r="6"/><circle cx="12" cy="12" r="6"/><path d="M17 15l22 17M17 29l22-17"/></svg><h3>Tall</h3><p>El tall que et queda bé i que pots pentinar a casa.</p></div>
@@ -105,6 +131,46 @@ h2{font-size:clamp(2.4rem,5.2vw,4rem)}
       <div class="tile reveal"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="12" width="44" height="32" rx="5"/><circle cx="28" cy="28" r="9"/><path d="M18 12l3-5h14l3 5"/></svg><b>Els vostres talls</b><span>Espai per a fotos de treballs del saló</span></div>
       <div class="tile reveal"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="12" width="44" height="32" rx="5"/><circle cx="28" cy="28" r="9"/><path d="M18 12l3-5h14l3 5"/></svg><b>Color i metxes</b><span>Abans i després</span></div>
       <div class="tile reveal"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="12" width="44" height="32" rx="5"/><circle cx="28" cy="28" r="9"/><path d="M18 12l3-5h14l3 5"/></svg><b>El saló</b><span>L'equip i el local per dins</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-label="Horari continu">
+  <div class="wrap">
+    <span class="big2">10–20 h</span>
+    <p>De dilluns a divendres, horari continu: no tanquem al migdia. Ideal per venir a l'hora de dinar o en sortir de la feina.</p>
+    <a class="btn" href="tel:+34934909439">Demana hora</a>
+  </div>
+</section>
+
+<section id="visita">
+  <div class="wrap">
+    <span class="eyebrow">Sense presses</span>
+    <h2>Com és una visita</h2>
+    <div class="visit">
+      <div class="reveal"><h3>Truca</h3><p>Ens dius què et vols fer i et donem l'hora que et va bé.</p></div>
+      <div class="reveal"><h3>Ho parlem</h3><p>Abans de començar, mirem el teu cabell i com el portes cada dia.</p></div>
+      <div class="reveal"><h3>Tall i color</h3><p>Fem el servei amb calma, explicant-te cada pas.</p></div>
+      <div class="reveal"><h3>A punt per sortir</h3><p>Pentinat final i consells perquè t'ho puguis fer a casa.</p></div>
+    </div>
+    <div class="rate reveal">
+      <b>4,8</b>
+      <div><div class="st">★★★★★</div><span class="muted">Valoració a Google dels clients del barri.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="consells" style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow">Entre visita i visita</span>
+    <h2>Consells per cuidar el cabell</h2>
+    <div class="tips">
+      <div class="reveal"><b>Repassa el tall a temps</b><span>Les puntes obertes pugen. Un retoc a temps evita haver de tallar més.</span></div>
+      <div class="reveal"><b>Aigua tèbia, no calenta</b><span>L'aigua massa calenta resseca el cabell i apaga el color.</span></div>
+      <div class="reveal"><b>Protegeix-lo de la calor</b><span>Fes servir protector abans de l'assecador o de la planxa.</span></div>
+      <div class="reveal"><b>Assecat amb cura</b><span>Treu l'aigua amb la tovallola a copets, sense fregar.</span></div>
+      <div class="reveal"><b>Productes per al teu cabell</b><span>Pregunta'ns quin xampú i quina mascareta et van millor.</span></div>
+      <div class="reveal"><b>Color que dura més</b><span>Espera un parell de dies a rentar-te el cap després del tint.</span></div>
     </div>
   </div>
 </section>
@@ -139,12 +205,37 @@ h2{font-size:clamp(2.4rem,5.2vw,4rem)}
 <section id="on">
   <div class="wrap where">
     <div class="reveal">
-      <span class="eyebrow" style="color:#b57b0d">On som</span>
+      <span class="eyebrow">On som</span>
       <h2>Carrer del Comandant Benítez, 20</h2>
       <p class="lead">08028 Barcelona · Les Corts</p>
       <p><a class="btn btn-line" href="https://www.google.com/maps/dir/?api=1&amp;destination=Agust%C3%AD%20Perruquers%2C%20Carrer%20del%20Comandant%20Ben%C3%ADtez%2020%2C%20Barcelona" target="_blank" rel="noopener">Obre la ruta a Google Maps</a></p>
     </div>
     <iframe class="map reveal" title="Mapa" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=2.1225%2C41.3778%2C2.1305%2C41.3827&amp;layer=mapnik&amp;marker=41.38023%2C2.12645"></iframe>
+  </div>
+</section>
+
+<section style="padding-top:0" id="arribar">
+  <div class="wrap">
+    <div class="transit" style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr))">
+      <div class="tr reveal"><span class="ic">M</span><span class="t"><b>Badal</b><small><span class="ln l5">L5</span></small></span><span class="min">≈ 7 min</span></div>
+      <div class="tr reveal"><span class="ic">M</span><span class="t"><b>Les Corts</b><small><span class="ln l3">L3</span></small></span><span class="min">≈ 8 min</span></div>
+      <div class="tr reveal"><span class="ic">BUS</span><span class="t"><b>Les Corts – Maternitat</b><small><span class="ln b">H8</span><span class="ln b">175</span><span class="ln b">M12</span></small></span><span class="min">≈ 2 min</span></div>
+      <div class="tr reveal"><span class="ic">BICI</span><span class="t"><b>Bicing 199</b><small>Mejía Lequerica, 2</small></span><span class="min">≈ 3 min</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="narrow">
+    <span class="eyebrow">Dubtes</span>
+    <h2>Preguntes freqüents</h2>
+    <div class="faq" style="margin-top:22px">
+      <details><summary>Com demano cita?</summary><div class="a"><p>Truca al 93 490 94 39 i et donem hora.</p></div></details>
+      <details><summary>Tanqueu al migdia?</summary><div class="a"><p>No: de dilluns a divendres fem horari continu, de 10:00 a 20:00.</p></div></details>
+      <details><summary>Obriu els dissabtes?</summary><div class="a"><p>Sí, de 9:00 a 14:00.</p></div></details>
+      <details><summary>Feu color i metxes?</summary><div class="a"><p>Sí: tint, cobertura de canes, retocs d'arrel i metxes. Explica'ns què vols quan truquis.</p></div></details>
+      <details><summary>On sou?</summary><div class="a"><p>Al carrer del Comandant Benítez, 20, a Les Corts. Hi passen els busos H8, 175 i M12, i el metro més proper és Badal (L5).</p></div></details>
+    </div>
   </div>
 </section>
 </main>

@@ -8,6 +8,7 @@ Carrer del Comandant Benítez, 20, 08028. Tel. 93 490 94 39. A Google: «Agustí
 ## D'on surt cada cosa
 - Horari: Fresha (fitxa sense reclamar) i Google Maps: dl–dv 10:00–20:00, ds 9:00–14:00
 - Foto: façana de Google Maps
+- Transport (metro, bus i Bicing): parades d'OpenStreetMap; els minuts a peu són aproximats (80 m per minut)
 
 No s'ha inventat res: ni preus, ni horaris, ni opinions. El que falta surt a la web com a espai pendent o amb un enllaç per trucar.
 
@@ -16,6 +17,7 @@ No s'ha inventat res: ni preus, ni horaris, ni opinions. El que falta surt a la 
 - [ ] Fotos de treballs i del local (hi ha tres caselles preparades)
 - [ ] Si tenen WhatsApp per demanar cita
 - [ ] Avís legal i privacitat
+- [ ] «Com és una visita» i els consells són genèrics: adaptar-los al saló
 
 ## Com editar-la
 - El text és a `src/pagina.html`, amb les dues llengües juntes: `[[text en català||texto en castellano]]`.
